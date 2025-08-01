@@ -1,0 +1,362 @@
+/* --- Glassmorphism & Gradients --- */
+body {
+    background: linear-gradient(120deg, #80d3fc 60%, #f7b2ff 100%);
+    font-family: 'Segoe UI', 'Comic Sans MS', cursive, sans-serif;
+    overflow: hidden;
+}
+
+.loginArea {
+    margin: auto;
+    position: absolute;
+    top: 0; bottom: 0; left: 0; right: 0;
+    border: 3px solid #fff;
+    border-radius: 22px;
+    width: 340px;
+    height: 260px;
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(12px);
+    text-align: center;
+    box-shadow: 0 12px 32px 0 #80d3fc88, 0 2px 8px #f7b2ff44;
+    z-index: 3;
+    animation: fadeIn 1s;
+    padding: 24px 0 0 0;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95);}
+    to { opacity: 1; transform: scale(1);}
+}
+
+/* --- Buttons --- */
+#sendMsgBtn, #loginButton, #startGame, .optBtn, #randomName {
+    background: linear-gradient(90deg, #fff 70%, #80d3fc 100%);
+    font-weight: bold;
+    border: 2px solid #277da8;
+    border-radius: 12px;
+    padding: 10px 22px;
+    margin: 10px 0;
+    box-shadow: 0 2px 12px #277da822;
+    transition: all 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    font-size: 1.1em;
+    letter-spacing: 1px;
+}
+
+#sendMsgBtn:hover, #loginButton:hover, #startGame:hover, .optBtn:hover, #randomName:hover {
+    background: linear-gradient(90deg, #277da8 60%, #f7b2ff 100%);
+    color: #fff;
+    border-color: #f72585;
+    transform: scale(1.12);
+    box-shadow: 0 4px 20px #f7b2ff88;
+}
+
+#randomName {
+    border-radius: 50px;
+    font-size: 1.3em;
+    margin-top: 16px;
+    background: linear-gradient(90deg, #fff 70%, #f7b2ff 100%);
+    box-shadow: 0 2px 12px #f7b2ff44;
+}
+
+#randomName:hover {
+    animation: rotation 1.5s linear infinite;
+    background: linear-gradient(90deg, #f7b2ff 60%, #80d3fc 100%);
+}
+
+@keyframes rotation {
+    to { transform: rotate(360deg);}
+}
+
+/* --- Input Fields --- */
+#chatField, #playerName, #nicknameInput {
+    border: 2px solid #277da8;
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin: 10px 0;
+    font-size: 1.08em;
+    background: rgba(240,250,255,0.85);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 1px 6px #80d3fc22;
+}
+
+#chatField:focus, #playerName:focus, #nicknameInput:focus {
+    border-color: #f72585;
+    outline: none;
+    box-shadow: 0 2px 12px #f7b2ff44;
+}
+
+/* --- Overlay --- */
+#overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 2;
+}
+
+/* --- Canvas --- */
+#canvas {
+    position: absolute;
+    top: 0; bottom: 0; left: 0; right: 0;
+    margin: auto;
+    border-radius: 22px;
+    box-shadow: 0 8px 32px #277da855, 0 2px 8px #f7b2ff44;
+    border: 2px solid #277da8;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(4px);
+}
+
+/* --- Chat Container --- */
+.chat-container {
+    position: absolute;
+    right: 4%;
+    top: 18%;
+    background: rgba(255,255,255,0.45);
+    backdrop-filter: blur(8px);
+    width: 270px;
+    height: 570px;
+    border: 2px solid #277da8;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px #277da822;
+    display: flex;
+    overflow-y: scroll;
+    flex-direction: column-reverse;
+    word-break: break-all;
+    padding: 16px;
+}
+
+.chat-message {
+    font-family: 'Segoe UI', 'Comic Sans MS', cursive, sans-serif;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    background: rgba(240,250,255,0.95);
+    border-bottom: 1px solid #ececec;
+    box-shadow: 0 1px 6px #277da822;
+    transition: background 0.3s;
+    font-size: 1.05em;
+}
+
+div.chat-container>div:nth-of-type(even) {
+    background: #e0f7fa;
+}
+
+/* --- Player List --- */
+#player-container {
+    margin: auto;
+    position: absolute;
+    top: 20.5%;
+    left: 3%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: start;
+    align-items: center;
+    height: 580px;
+    width: 270px;
+    border: 2px solid #277da8;
+    padding: 16px;
+    background: rgba(255,255,255,0.45);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+    box-shadow: 0 4px 24px #277da822;
+}
+
+.player-div {
+    width: 240px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    background: linear-gradient(90deg, #f0faff 70%, #f7b2ff 100%);
+    border: 1px solid #277da8;
+    border-radius: 14px;
+    height: 42px;
+    box-shadow: 0 2px 12px #277da822;
+}
+
+.player-name {
+    font-size: 1.18em;
+    text-align: left;
+    flex-grow: 1;
+    border-right: 2px dotted #277da8;
+    padding-right: 12px;
+}
+
+.player-score {
+    font-size: 1.18em;
+    text-align: right;
+    padding-left: 14px;
+    width: auto;
+}
+
+.drawingPlayer {
+    border: 2px solid #f72585 !important;
+    box-shadow: 0 0 16px #f72585;
+    background: linear-gradient(90deg, #f7b2ff 60%, #80d3fc 100%);
+}
+
+.correctGuessPlayer {
+    background: linear-gradient(90deg, #b2ffb2 60%, #f0faff 100%);
+    box-shadow: 0 0 12px #43aa8b;
+}
+
+.winner {
+    animation: wobble 1s linear infinite;
+    border: 2px solid #43aa8b !important;
+    box-shadow: 0 0 24px #43aa8b;
+    background: linear-gradient(90deg, #43aa8b 60%, #f7b2ff 100%);
+}
+
+@keyframes wobble {
+    0% { transform: translateX(0);}
+    15% { transform: translateX(-10px);}
+    30% { transform: translateX(8px);}
+    45% { transform: translateX(-6px);}
+    60% { transform: translateX(5px);}
+    75% { transform: translateX(-3px);}
+    100% { transform: translateX(0);}
+}
+
+/* --- Guess Word Field --- */
+#guessWordField {
+    padding: 0;
+    margin: 18px;
+    color: #277da8;
+    width: fit-content;
+    font-size: 1.35em;
+    font-weight: bold;
+    letter-spacing: 2px;
+    background: rgba(240,250,255,0.95);
+    border-radius: 10px;
+    box-shadow: 0 2px 12px #277da822;
+}
+
+/* --- Top Bar --- */
+#topBar {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    margin: auto;
+    top: 140px;
+    left: 40px;
+    width: 1350px;
+    height: 54px;
+    border: 2px solid #277da8;
+    border-radius: 16px;
+    background: linear-gradient(90deg, #80d3fc 60%, #f7b2ff 100%);
+    box-shadow: 0 2px 12px #277da822;
+    align-items: center;
+    padding: 0 24px;
+}
+
+#timerIcon {
+    position: absolute;
+    top: 8px;
+    left: 1200px;
+}
+
+#timer {
+    margin: 10px;
+    text-align: right;
+    flex-grow: initial;
+    padding-right: 24px;
+    font-size: 1.25em;
+    color: #f72585;
+    font-weight: bold;
+}
+
+/* --- Bottom Bar --- */
+#bottomBar {
+    position: absolute;
+    margin: auto;
+    bottom: 120px;
+    left: 350px;
+    width: 780px;
+    height: 54px;
+    border: 2px solid #277da8;
+    border-radius: 16px;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 16px;
+    background: linear-gradient(90deg, #80d3fc 60%, #f7b2ff 100%);
+    box-shadow: 0 2px 12px #277da822;
+    padding: 16px;
+    padding-top: 10px;
+}
+
+#bottomBar>button {
+    background: rgba(255,255,255,0.85);
+    text-align: center;
+    font-size: 1.3em;
+    border-radius: 10px;
+    border: 1px solid #277da8;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 1px 6px #80d3fc22;
+}
+
+#bottomBar>button:hover {
+    background: #f7b2ff;
+    color: #277da8;
+    box-shadow: 0 2px 12px #f7b2ff88;
+}
+
+/* --- Voting --- */
+.voting {
+    position: absolute;
+    bottom: 360px;
+    left: 1000px;
+    z-index: 2;
+}
+
+.voting>button {
+    border: none;
+    background: transparent;
+}
+
+.voting>button>img {
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+.voting>button>img:hover {
+    opacity: 1;
+}
+
+/* --- Misc --- */
+#wordcounter {
+    position: absolute;
+    display: flex;
+    margin: 4px;
+    right: 0;
+    bottom: 0;
+    color: #f72585;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.overallHolder {
+    width: 1500px;
+    height: 995px;
+    position: absolute;
+    top: 0; bottom: 0; left: 0; right: 0;
+    margin: auto;
+}
+
+/* --- Table --- */
+#playerList, th, td {
+    border: 2px solid #277da8;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.65);
+    box-shadow: 0 1px 6px #80d3fc22;
+}
+
+/* --- Code/Pre/XMP --- */
+xmp, pre, code {
+    margin: 0;
+    padding: 0;
+    display: inline;
+}
+
